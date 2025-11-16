@@ -1,15 +1,76 @@
 {
-  "name": "cdn.duyetdev.com",
-  "version": "1.0.0",
-  "description": "Resource CDN. https://cdn.duyetdev.com",
+  "name": "cdn.duyet.net",
+  "version": "2.0.0",
+  "description": "Personal CDN hosting JavaScript libraries, utilities and CSS for blog projects at cdn.duyet.net",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,ts,tsx,json,css,md}\"",
+    "typecheck": "tsc --noEmit",
+    "prepare": "husky install",
+    "security:audit": "npm audit --audit-level=moderate"
   },
-  "author": "",
+  "keywords": [
+    "cdn",
+    "javascript",
+    "library",
+    "utilities",
+    "react",
+    "smooth-scroll",
+    "lazy-load",
+    "syntax-highlighting",
+    "blog-tools"
+  ],
+  "author": {
+    "name": "Duyet",
+    "url": "https://duyet.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duyet/cdn.duyet.net"
+  },
+  "bugs": {
+    "url": "https://github.com/duyet/cdn.duyet.net/issues"
+  },
+  "homepage": "https://cdn.duyet.net",
   "license": "MIT",
-  "dependencies": {
-    "react-dnd": "^2.1.4",
-    "react-tag-input": "^3.0.1"
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.4",
+    "@typescript-eslint/eslint-plugin": "^6.13.2",
+    "@typescript-eslint/parser": "^6.13.2",
+    "@vitest/ui": "^1.0.4",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.1.0",
+    "terser": "^5.26.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.7",
+    "vite-plugin-compression": "^0.5.1",
+    "vitest": "^1.0.4"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md}": [
+      "prettier --write"
+    ]
   }
 }
